@@ -136,8 +136,8 @@ extern "C"
     /** @brief Type for specifying an error or status code.*/
     typedef int npio_status_t;
 
-    /** @brief Low level Npy file descriptor  */
-    /** @note  The .npy file format version is not equal to the numpy python package version
+    /** @brief Low level Npy file descriptor 
+     * @note  The .npy file format version is not equal to the numpy python package version
      * refers to the binary storage specification used inside the file, eg 1.0, 2.0, and 3.0
      */
     typedef struct
@@ -294,10 +294,11 @@ extern "C"
      * @brief Write an npy_file_t base object  to *.npy file on disk
      * @param pnpy pointer to an np_file_t object
      * @param pfname pointer to file
+     * @param mode file writ mode eg "w" for write , "a" for append,.. 
      * @return error status flag
      * @note for reading an npy file from disk see npy_fread
      */
-    npio_status_t npy_fwrite(npy_file_t *pnpy, const char *pfname);
+    npio_status_t npy_fwrite(npy_file_t *pnpy, const char *pfname, const char* mode);
 
     /**
      * @brief load an .npz file into memory, .npz file format is a zipped archive of files named

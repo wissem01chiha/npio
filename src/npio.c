@@ -375,7 +375,7 @@ np_array_t *npy_read(npy_file_t *pnpy, npio_status_t *statcode)
     return array;
 }
 
-npio_status_t npy_fwrite(npy_file_t *pnpy, const char *pfname)
+npio_status_t npy_fwrite(npy_file_t *pnpy, const char *pfname, const char* mode)
 {
     npio_status_t statcode = NPIO_EUNKNOWN;
 
@@ -387,6 +387,22 @@ npio_status_t npy_fwrite(npy_file_t *pnpy, const char *pfname)
     }
     if (!pfname)
     {
+        statcode = NPIO_EFOPEN;
+        npio_error_printf(statcode);
+        return statcode;
+    }
+
+    FILE* fp = NULL;
+    if(mode == "a"){
+        fp = fopen(pfname,"r+b");
+    } 
+
+    if(fp) {
+        // file exists. we need to append to it. read the header, modify the array size
+        size_t word_size;
+        bool fortran_order;
+
+    }else{
         statcode = NPIO_EFOPEN;
         npio_error_printf(statcode);
         return statcode;
