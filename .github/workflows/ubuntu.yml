@@ -42,7 +42,7 @@ jobs:
       run: |
         export CC=${{ matrix.compiler }}
         export CXX=${{ matrix.cxx-compiler }}
-        cmake -B ${{ github.workspace }}/build \
+        cmake -B ${{ github.workspace }}/build -DNPIO_ASAN=ON -DNPIO_UBSAN=ON \
               -DCMAKE_BUILD_TYPE=${{ env.BUILD_TYPE }} \
               ${{ matrix.cmake-args }}
 
